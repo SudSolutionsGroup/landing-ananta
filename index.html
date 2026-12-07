@@ -2,13 +2,35 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/Logo.png" />
+    <link rel="icon" type="image/png" href="/Logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sud Solutions - Soluciones innovadoras para tu negocio</title>
-    <meta name="description" content="Sud Solutions ofrece soluciones innovadoras para tu negocio. Descubre nuestros servicios y cómo podemos ayudarte a crecer." />
+    <title>Sud Solutions | Ananta ERP, rastreo GPS y dashcams para tu empresa</title>
+    <meta name="description" content="Administra tu empresa en un solo sistema con Ananta ERP: facturación, inventario, bancos, CRM, recursos humanos y flotillas, más rastreo GPS y dashcams con IA. México y Centroamérica." />
+    <link rel="canonical" href="https://www.sudsolutions.mx/" />
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sud Solutions" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:url" content="https://www.sudsolutions.mx/" />
+    <meta property="og:title" content="Ananta ERP: todo tu negocio en un solo sistema" />
+    <meta property="og:description" content="Facturación, inventario, bancos, CRM, recursos humanos, flotillas, rastreo GPS y dashcams en una sola plataforma. Sud Solutions." />
+    <meta property="og:image" content="https://www.sudsolutions.mx/img/vista-previa.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ananta ERP en computadora, tableta y celular" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ananta ERP: todo tu negocio en un solo sistema" />
+    <meta name="twitter:description" content="Facturación, inventario, bancos, CRM, recursos humanos, flotillas, rastreo GPS y dashcams en una sola plataforma." />
+    <meta name="twitter:image" content="https://www.sudsolutions.mx/img/vista-previa.jpg" />
+
+    <!-- Respeta si la persona rechazó las cookies en una visita anterior -->
+    <script>
+      window.__sudCookies = (function () { try { return localStorage.getItem('sud_cookies'); } catch (e) { return null; } })();
+    </script>
     
     <!-- Meta Pixel Code -->
     <script>
@@ -20,6 +42,7 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
+    if (window.__sudCookies === 'rechazado') fbq('consent', 'revoke');
     fbq('init', '1605683669998629');
     fbq('track', 'PageView');
     </script>
@@ -28,6 +51,9 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', (function (estado) {
+        return { analytics_storage: estado, ad_storage: estado, ad_user_data: estado, ad_personalization: estado };
+      })(window.__sudCookies === 'rechazado' ? 'denied' : 'granted'));
       gtag('js', new Date());
 
       gtag('config', 'G-GG9R5HRL31');

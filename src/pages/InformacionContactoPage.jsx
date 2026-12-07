@@ -1,11 +1,18 @@
 import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ConfirmacionContacto from '../components/ConfirmacionContacto';
+import { registrarProspecto } from '../utils/medicion';
 
 function InformacionContactoPage() {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
+  const { id } = useParams();
+
+  useEffect(() => {
+    // Prospecto nuevo: avisa a Meta y a Google (una sola vez por prospecto).
+    registrarProspecto({ id, origen: state?.origen || 'formulario' });
+  }, [id, state]);
 
   useEffect(() => {
     // Solución para el scroll

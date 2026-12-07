@@ -17,6 +17,8 @@ import InformacionContactoPage from "./pages/InformacionContactoPage";
 import SociosPage from "./pages/SociosPage";
 import GuiasPage from "./pages/GuiasPage";
 import InstitucionalPage from "./pages/InstitucionalesPage";
+import AvisoCookies from "./components/AvisoCookies";
+import MetaSeccion from "./components/MetaSeccion";
 
 function TrackPageViews() {
   const location = useLocation();
@@ -37,6 +39,8 @@ function App() {
   return (
     <Router>
       <TrackPageViews />
+      <MetaSeccion />
+      <AvisoCookies />
       <Routes>
         <Route path="/" element={<InicioPage />} />
         <Route path="/funcionalidades" element={<FuncionalidadesPage />} />

@@ -1,10 +1,13 @@
 import React from 'react';
+import { urlWhatsapp } from '../../config/contacto';
+import { registrarContactoWhatsapp } from '../../utils/medicion';
 
 const FixedAdvisorBar = () => {
-  const whatsappUrl = "https://wa.me/9932779253?text=%C2%A1Hola!%20me%20interesa%20saber%20m%C3%A1s%20sobre%20el%20ERP%20%F0%9F%8C%90";
+  const whatsappUrl = urlWhatsapp();
 
   const handleClick = () => {
     // Abre el enlace de WhatsApp en una nueva pestaña
+    registrarContactoWhatsapp('barra_consultor');
     window.open(whatsappUrl, '_blank');
   };
 

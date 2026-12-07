@@ -1,13 +1,16 @@
 import React from 'react';
 import { FaWhatsapp } from 'react-icons/fa';
+import { urlWhatsapp } from '../../config/contacto';
+import { registrarContactoWhatsapp } from '../../utils/medicion';
 
 const FloatingWhatsappButton = () => {
   // URL de WhatsApp con el mensaje predeterminado
-  const whatsappUrl = "https://wa.me/9932779253?text=%C2%A1Hola!%20me%20interesa%20saber%20m%C3%A1s%20sobre%20el%20ERP%20%F0%9F%8C%90";
+  const whatsappUrl = urlWhatsapp();
 
   // Manejador del clic para el ícono de WhatsApp
   const handleIconClick = () => {
     // Abre la URL de WhatsApp directamente en una nueva pestaña
+    registrarContactoWhatsapp('boton_flotante');
     window.open(whatsappUrl, '_blank');
   };
 

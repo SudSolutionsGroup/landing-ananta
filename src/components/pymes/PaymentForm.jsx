@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
+import { registrarCompra } from '../../utils/medicion';
 const PaymentForm = ({ selectedModules = [] }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
@@ -86,6 +87,12 @@ const PaymentForm = ({ selectedModules = [] }) => {
           return actions.order.capture().then(function(details) {
             // Cuando el pago se completa
             setPaymentCompleted(true);
+            const monto = details?.purchase_units?.[0]?.amount;
+            registrarCompra({
+              id: details?.id,
+              valor: Number(monto?.value),
+              moneda: monto?.currency_code || 'MXN',
+            });
             handlePayPalSuccess(details);
           });
         },
