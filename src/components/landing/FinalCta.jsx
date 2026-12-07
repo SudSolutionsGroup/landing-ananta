@@ -1,14 +1,17 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { urlWhatsapp } from '../../config/contacto';
+import { registrarContactoWhatsapp } from '../../utils/medicion';
 
 const FinalCta = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, margin: "-100px" });
 
-  const whatsappUrl = "https://wa.me/9932779253?text=%C2%A1Hola!%20me%20interesa%20saber%20m%C3%A1s%20sobre%20el%20ERP%20%F0%9F%8C%90";
+  const whatsappUrl = urlWhatsapp();
 
   const handleWhatsappClick = () => {
     // Abre el enlace de WhatsApp en una nueva pestaña
+    registrarContactoWhatsapp('cta_final');
     window.open(whatsappUrl, '_blank');
   };
 

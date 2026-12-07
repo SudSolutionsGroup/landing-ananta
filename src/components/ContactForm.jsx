@@ -129,7 +129,7 @@ const handleSubmit = async (e) => {
 
     // Redirigir a la página de confirmación con el ID del cliente
     console.log('🔗 Redirigiendo a:', `/gracias/${clienteCreado.uuid}`);
-    navigate(`/gracias/${clienteCreado.uuid}`);
+    navigate(`/gracias/${clienteCreado.uuid}`, { state: { origen: 'cliente' } });
 
   } catch (error) {
     console.error('❌ Error:', error);

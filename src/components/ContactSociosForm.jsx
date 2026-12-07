@@ -108,7 +108,7 @@ const ContactSociosForm = () => {
       }
 
       // Redirigir a la página de confirmación con el ID del cliente
-      navigate(`/gracias/${uuid}`);
+      navigate(`/gracias/${uuid}`, { state: { origen: 'socios' } });
 
     } catch (error) {
       console.error('Error:', error);

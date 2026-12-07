@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /gracias/
+Disallow: /compra/
 
-Sitemap: https://sudsolutions.mx/sitemap.xml
+Sitemap: https://www.sudsolutions.mx/sitemap.xml
