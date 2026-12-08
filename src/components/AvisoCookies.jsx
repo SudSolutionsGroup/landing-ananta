@@ -29,8 +29,8 @@ export default function AvisoCookies() {
     >
       <div className="mx-auto max-w-3xl sm:ml-2 lg:ml-6 rounded-2xl border border-white/10 bg-[#111111]/95 p-5 shadow-2xl backdrop-blur-md sm:flex sm:items-center sm:gap-6">
         <p className="text-sm leading-relaxed text-gray-300">
-          Usamos cookies propias y de terceros (Meta y Google) para medir las visitas y mostrarte
-          información relevante. Puedes aceptarlas o rechazarlas. Más detalles en nuestro{' '}
+          Usamos cookies propias y de terceros para brindarte un mejor servicio. Más detalles en
+          nuestro{' '}
           <Link to="/politicas" className="text-[#9BBF5F] underline underline-offset-2 hover:text-white">
             aviso de privacidad
           </Link>
