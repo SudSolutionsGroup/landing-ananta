@@ -73,38 +73,45 @@ const ContactSociosForm = () => {
       const uuid = responseData.uuid;
 
       // 2. Enviar correos en paralelo
-      const [emailResponse, adminEmailResponse] = await Promise.all([
-        fetch(`${import.meta.env.VITE_API_URL}/contacto/enviar-confirmacion`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            nombre: formData.nombre,
-            correo: formData.correo,
-            producto: formData.producto,
-            mensaje: formData.mensaje
+      // El contacto ya quedó guardado. Si los correos fallan, se registra el error
+      // pero se sigue a la página de gracias: el prospecto no debe ver un error
+      // ni reenviar el formulario, y así se cuenta la conversión.
+      try {
+        const [emailResponse, adminEmailResponse] = await Promise.all([
+          fetch(`${import.meta.env.VITE_API_URL}/contacto/enviar-confirmacion`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              nombre: formData.nombre,
+              correo: formData.correo,
+              producto: formData.producto,
+              mensaje: formData.mensaje
+            })
+          }),
+          fetch(`${import.meta.env.VITE_API_URL}/contacto/enviar-notificacion-admin`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              nombre: formData.nombre,
+              correo: formData.correo,
+              telefono: formData.telefono,
+              empresa: formData.empresa,
+              producto: formData.producto,
+              pais: formData.pais,
+              mensaje: formData.mensaje
+            })
           })
-        }),
-        fetch(`${import.meta.env.VITE_API_URL}/contacto/enviar-notificacion-admin`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            nombre: formData.nombre,
-            correo: formData.correo,
-            telefono: formData.telefono,
-            empresa: formData.empresa,
-            producto: formData.producto,
-            pais: formData.pais,
-            mensaje: formData.mensaje
-          })
-        })
-      ]);
+        ]);
 
-      if (!emailResponse.ok || !adminEmailResponse.ok) {
-        throw new Error('Error al enviar los correos de confirmación');
+        if (!emailResponse.ok || !adminEmailResponse.ok) {
+          throw new Error('Error al enviar los correos de confirmación');
+        }
+      } catch (errorCorreo) {
+        console.error('⚠️ Contacto guardado, pero falló el envío de correos:', errorCorreo);
       }
 
       // Redirigir a la página de confirmación con el ID del cliente
