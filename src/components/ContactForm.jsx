@@ -102,29 +102,36 @@ const handleSubmit = async (e) => {
     console.log('📧 Datos para correo de confirmación:', emailPayload);
     console.log('📧 Datos para correo de administrador:', adminEmailPayload);
 
-    const [emailResponse, adminEmailResponse] = await Promise.all([
-      fetch(`${import.meta.env.VITE_API_URL}/contacto/enviar-confirmacion`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(emailPayload)
-      }),
-      fetch(`${import.meta.env.VITE_API_URL}/contacto/enviar-notificacion-admin`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(adminEmailPayload)
-      })
-    ]);
+    // El contacto ya quedó guardado. Si los correos fallan, se registra el error
+    // pero se sigue a la página de gracias: el prospecto no debe ver un error
+    // ni reenviar el formulario, y así se cuenta la conversión.
+    try {
+      const [emailResponse, adminEmailResponse] = await Promise.all([
+        fetch(`${import.meta.env.VITE_API_URL}/contacto/enviar-confirmacion`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(emailPayload)
+        }),
+        fetch(`${import.meta.env.VITE_API_URL}/contacto/enviar-notificacion-admin`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(adminEmailPayload)
+        })
+      ]);
 
-    // Verificar respuestas de los correos
-    console.log('📨 Respuesta correo confirmación:', emailResponse.status, emailResponse.statusText);
-    console.log('📨 Respuesta correo administrador:', adminEmailResponse.status, adminEmailResponse.statusText);
+      // Verificar respuestas de los correos
+      console.log('📨 Respuesta correo confirmación:', emailResponse.status, emailResponse.statusText);
+      console.log('📨 Respuesta correo administrador:', adminEmailResponse.status, adminEmailResponse.statusText);
 
-    if (!emailResponse.ok || !adminEmailResponse.ok) {
-      throw new Error('Error al enviar los correos de confirmación');
+      if (!emailResponse.ok || !adminEmailResponse.ok) {
+        throw new Error('Error al enviar los correos de confirmación');
+      }
+    } catch (errorCorreo) {
+      console.error('⚠️ Contacto guardado, pero falló el envío de correos:', errorCorreo);
     }
 
     // Redirigir a la página de confirmación con el ID del cliente
