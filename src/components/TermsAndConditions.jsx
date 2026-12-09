@@ -122,7 +122,7 @@ const TermsAndConditions = () => {
                 </div>
                 <p className="text-gray-300 leading-relaxed text-lg">
                   Sud pone a disposición del cliente un Call Center de atención a clientes con número 
-                  <span className="text-[#9BBF5F]"> +529939800228</span> y el correo 
+                  <span className="text-[#9BBF5F]"> +52 993 980 0228</span> y el correo 
                   <span className="text-[#9BBF5F]"> contacto@sudsolutions.mx</span>
                 </p>
               </div>
@@ -395,7 +395,7 @@ const TermsAndConditions = () => {
                 </li>
                 <li className="flex items-start">
                   <span className="text-[#9BBF5F] font-bold mr-2">•</span>
-                  <span>Call Center de atención: +5299398080228 y monitoreo@sudsolutions.mx</span>
+                  <span>Call Center de atención: +52 993 980 0228 y monitoreo@sudsolutions.mx</span>
                 </li>
                 <li className="flex items-start">
                   <span className="text-[#9BBF5F] font-bold mr-2">•</span>
