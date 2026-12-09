@@ -1,5 +1,7 @@
 import React from 'react';
-import { FaFacebook, FaLinkedin, FaInstagram, FaTwitter, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaYoutube } from 'react-icons/fa';
+import { FaFacebook, FaLinkedin, FaInstagram, FaTwitter, FaMapMarkerAlt, FaWhatsapp, FaEnvelope, FaYoutube } from 'react-icons/fa';
+import { urlWhatsapp, WHATSAPP_TEXTO } from '../config/contacto';
+import { registrarContactoWhatsapp } from '../utils/medicion';
 import { Link } from 'react-router-dom';
 
 const Footer = () => {
@@ -63,8 +65,16 @@ const Footer = () => {
             <h3 className="text-xl font-bold mb-6 text-white">Contáctanos</h3>
             <ul className="space-y-3">
               <li className="flex items-center text-gray-300">
-                <FaPhoneAlt className="mr-3 text-[#9BBF5F]" />
-                <span>Cel: (+52) 993 430 6180</span>
+                <FaWhatsapp className="mr-3 text-[#9BBF5F]" />
+                <a
+                  href={urlWhatsapp()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => registrarContactoWhatsapp('pie_pagina')}
+                  className="hover:text-[#9BBF5F] transition-colors"
+                >
+                  WhatsApp: {WHATSAPP_TEXTO}
+                </a>
               </li>
               <li className="flex items-center text-gray-300">
                 <FaEnvelope className="mr-3 text-[#9BBF5F]" />
