@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Conectar WhatsApp · ISA ANANTA</title>
+<style>
+  :root { --verde: #128c7e; --texto: #1f2933; --suave: #52606d; --borde: #d9e2ec; --fondo: #f5f7fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--texto); background: var(--fondo); }
+  main { max-width: 640px; margin: 40px auto; padding: 0 20px; }
+  .tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 28px; }
+  h1 { font-size: 1.4rem; margin: 0 0 8px; }
+  p, li { line-height: 1.5; color: var(--suave); }
+  ol { padding-left: 20px; }
+  button { background: var(--verde); color: #fff; border: 0; border-radius: 8px; padding: 14px 22px; font-size: 1rem; font-weight: 600; cursor: pointer; width: 100%; margin-top: 12px; }
+  button:disabled { opacity: .5; cursor: default; }
+  .aviso { background: #fff8e1; border: 1px solid #ffe08a; border-radius: 8px; padding: 12px 14px; margin: 16px 0; font-size: .95rem; color: #5c4400; }
+  .estado { margin-top: 18px; padding: 14px; border-radius: 8px; display: none; white-space: pre-wrap; font-size: .95rem; }
+  .ok { display: block; background: #e3f9e5; border: 1px solid #a3e3ab; color: #0e5e1a; }
+  .error { display: block; background: #fde8e8; border: 1px solid #f5b5b5; color: #8a1c1c; }
+  .info { display: block; background: #e8f1fd; border: 1px solid #b6d0f5; color: #1c3f8a; }
+  code { background: #eef2f6; padding: 2px 5px; border-radius: 4px; font-size: .9em; word-break: break-all; }
+  footer { text-align: center; font-size: .8rem; color: var(--suave); margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="tarjeta">
+    <h1>Conectar tu WhatsApp Business a ISA ANANTA</h1>
+    <p>Conecta el número que ya usas en la <strong>app WhatsApp Business</strong> de tu celular. El número se queda en tu celular y además lo atiende Isa.</p>
+    <ol>
+      <li>Ten a la mano el celular con la app WhatsApp Business <strong>actualizada</strong>.</li>
+      <li>Toca el botón y entra con tu Facebook.</li>
+      <li>Escribe tu número. Cuando Meta lo detecte, elige <strong>«Conectar tu app WhatsApp Business existente»</strong>.</li>
+      <li>Escanea con tu celular el código que te muestra Meta y sigue los pasos.</li>
+    </ol>
+    <div class="aviso">⚠️ Si la ventana te pide verificar el número con <strong>mensaje de texto o llamada</strong>, o borrar la cuenta de la app, <strong>ciérrala</strong>: ese camino saca el número del celular.</div>
+    <button id="conectar" disabled>Cargando…</button>
+    <div id="estado" class="estado"></div>
+  </div>
+  <footer>Sud Solutions · Ananta ERP</footer>
+</main>
+
+<script>
+  // ── Datos públicos de la app de Meta (no son secretos) ──────────────────────
+  // Se pasan en el enlace: /conectar-whatsapp/?app=<identificador de la app>&config=<id de la configuración>
+  // (ISA ANANTA → Configuración de la app → Básica; Inicio de sesión con Facebook para empresas → Configuraciones).
+  const parametros = new URLSearchParams(location.search);
+  const soloDigitos = (v) => /^\d{5,25}$/.test(v || '') ? v : '';
+  const APP_ID = soloDigitos(parametros.get('app'));
+  const CONFIG_ID = soloDigitos(parametros.get('config'));
+  const GRAPH_VERSION = 'v24.0';
+
+  const boton = document.getElementById('conectar');
+  const estado = document.getElementById('estado');
+  let resultado = null;
+
+  function mostrar(clase, texto) {
+    estado.className = 'estado ' + clase;
+    estado.textContent = texto;
+  }
+
+  // Meta avisa por aquí cómo terminó la ventana (cuenta y número conectados, o en qué pantalla se quedó).
+  window.addEventListener('message', (event) => {
+    if (!/(^|\.)facebook\.com$/.test(new URL(event.origin).hostname)) return;
+    let datos;
+    try { datos = JSON.parse(event.data); } catch (e) { return; }
+    if (!datos || datos.type !== 'WA_EMBEDDED_SIGNUP') return;
+    resultado = datos;
+    const d = datos.data || {};
+    if (datos.event === 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING') {
+      mostrar('ok', '✅ Número conectado y sigue en tu celular.\n\n' +
+        'Cuenta de WhatsApp (waba_id): ' + (d.waba_id || '—') + '\n' +
+        'Número (phone_number_id): ' + (d.phone_number_id || '—') + '\n\n' +
+        'Toma captura de esta pantalla y mándasela a quien te ayuda con la conexión.\n' +
+        'Deja la app WhatsApp Business abierta: en las próximas horas se copian tus contactos y conversaciones.');
+    } else if (datos.event === 'FINISH' || datos.event === 'FINISH_ONLY_WABA') {
+      mostrar('error', '⚠️ La conexión terminó por el camino normal, no por la app WhatsApp Business.\n' +
+        'Avisa antes de seguir. Datos: ' + JSON.stringify(d));
+    } else if (datos.event === 'CANCEL') {
+      mostrar('info', 'Cerraste la ventana' + (d.current_step ? ' en el paso «' + d.current_step + '»' : '') + '. No se conectó nada.' +
+        (d.error_message ? '\nMensaje de Meta: ' + d.error_message : ''));
+    } else if (datos.event === 'ERROR') {
+      mostrar('error', 'Meta respondió con un error: ' + (d.error_message || JSON.stringify(d)));
+    }
+  });
+
+  window.fbAsyncInit = function () {
+    if (!APP_ID || !CONFIG_ID) {
+      boton.textContent = 'Enlace incompleto';
+      mostrar('error', 'Al enlace le faltan los datos de la app (?app=…&config=…). Pide el enlace completo.');
+      return;
+    }
+    FB.init({ appId: APP_ID, autoLogAppEvents: true, xfbml: false, version: GRAPH_VERSION });
+    boton.disabled = false;
+    boton.textContent = 'Conectar mi WhatsApp Business';
+  };
+
+  boton.addEventListener('click', () => {
+    if (!APP_ID || !CONFIG_ID) {
+      mostrar('error', 'Al enlace le faltan los datos de la app (?app=…&config=…). Pide el enlace completo.');
+      return;
+    }
+    mostrar('info', 'Se abrió la ventana de Meta. Síguela hasta el final.');
+    FB.login(function (respuesta) {
+      // El código de la respuesta no se usa ni se guarda aquí: el número queda en la empresa que lo conecta.
+      if (!respuesta.authResponse && !resultado) {
+        mostrar('info', 'No se completó la conexión.');
+      }
+    }, {
+      config_id: CONFIG_ID,
+      response_type: 'code',
+      override_default_response_type: true,
+      extras: {
+        setup: {},
+        featureType: 'whatsapp_business_app_onboarding',
+        sessionInfoVersion: '3'
+      }
+    });
+  });
+</script>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js"></script>
+</body>
+</html>
