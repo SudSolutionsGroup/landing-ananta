@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { registrarCompra } from '../../utils/medicion';
+import { PAISES } from '../../config/paises';
 const PaymentForm = ({ selectedModules = [] }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
@@ -508,9 +509,9 @@ const handlePayPalSuccess = async (details) => {
                         onChange={handleChange}
                       >
                         <option value="">Selecciona un país</option>
-                        <option value="1">México</option>
-                        <option value="2">Colombia</option>
-                        <option value="3">Estados Unidos</option>
+                        {PAISES.map((p) => (
+                          <option key={p.id} value={p.id}>{p.nombre}</option>
+                        ))}
                       </select>
                     </div>
                     
