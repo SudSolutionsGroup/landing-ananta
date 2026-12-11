@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PAISES } from '../config/paises';
+import { useAntiRobots } from '../utils/antiRobots';
 
 const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -18,6 +19,7 @@ const ContactForm = () => {
 
   const [mensajeLength, setMensajeLength] = useState(0);
   const navigate = useNavigate(); // Hook para navegación
+  const { campoAntiRobots, datosAntiRobots } = useAntiRobots();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -55,7 +57,8 @@ const handleSubmit = async (e) => {
       correo: formData.correo,
       empresa: formData.empresa,
       mensaje: formData.mensaje,
-      fecha_contacto: new Date().toISOString().slice(0, 19).replace('T', ' ')
+      fecha_contacto: new Date().toISOString().slice(0, 19).replace('T', ' '),
+      ...datosAntiRobots()
     };
     
     console.log('📦 Datos enviados a la base de datos:', dbPayload);
@@ -201,6 +204,7 @@ const handleSubmit = async (e) => {
             )}
             
             <form onSubmit={handleSubmit} className="space-y-6">
+              {campoAntiRobots}
               {/* Resto del formulario (igual que antes) */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Nombre */}

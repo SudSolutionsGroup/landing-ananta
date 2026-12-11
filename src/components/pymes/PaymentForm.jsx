@@ -2,10 +2,12 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { registrarCompra } from '../../utils/medicion';
 import { PAISES } from '../../config/paises';
+import { useAntiRobots } from '../../utils/antiRobots';
 const PaymentForm = ({ selectedModules = [] }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
   const [showSuccess, setShowSuccess] = useState(false);
+  const { campoAntiRobots, datosAntiRobots } = useAntiRobots();
   const [formData, setFormData] = useState({
     nombre: '',
     telefono: '',
@@ -134,6 +136,7 @@ const handlePayPalSuccess = async (details) => {
     // Preparar los datos para enviar a la API de clientes
     const payload = {
       ...formData,
+      ...datosAntiRobots(),
       modulos: selectedModules.map(m => m.id),
       fecha_contacto: new Date().toISOString(),
       id_producto: 4,
@@ -268,6 +271,7 @@ const handlePayPalSuccess = async (details) => {
       // Preparar los datos para enviar a la API
       const payload = {
         ...formData,
+        ...datosAntiRobots(),
         modulos: selectedModules.map(m => m.id),
         fecha_contacto: new Date().toISOString(),
         id_producto: 4,
@@ -442,6 +446,7 @@ const handlePayPalSuccess = async (details) => {
                 )}
                 
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {campoAntiRobots}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Nombre */}
                     <div>
