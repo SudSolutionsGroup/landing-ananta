@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { PAISES } from '../config/paises';
 
 const ContactSociosForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -246,9 +247,9 @@ const ContactSociosForm = () => {
                     onChange={handleChange}
                   >
                     <option value="">Selecciona un país</option>
-                    <option value="1">México</option>
-                    <option value="2">Colombia</option>
-                    <option value="3">Estados Unidos</option>
+                    {PAISES.map((p) => (
+                      <option key={p.id} value={p.id}>{p.nombre}</option>
+                    ))}
                   </select>
                 </div>
                 
