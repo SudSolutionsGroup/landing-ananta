@@ -13,6 +13,7 @@ import CompraPage from "./pages/CompraPage";
 import LandingPymes from "./pages/LandingPymes";
 import PoliticasPage from "./pages/PoliticasPage";
 import TerminosPage from "./pages/TerminosPage";
+import EliminacionDatosPage from "./pages/EliminacionDatosPage";
 import InformacionContactoPage from "./pages/InformacionContactoPage";
 import SociosPage from "./pages/SociosPage";
 import GuiasPage from "./pages/GuiasPage";
@@ -58,6 +59,7 @@ function App() {
 
         <Route path="/politicas" element={<PoliticasPage />} />
         <Route path="/terminos" element={<TerminosPage />} />
+        <Route path="/eliminacion-de-datos" element={<EliminacionDatosPage />} />
         <Route path="/compra/:id" element={<CompraPage />} />
         <Route path="/gracias/:id" element={<InformacionContactoPage />} />
 
