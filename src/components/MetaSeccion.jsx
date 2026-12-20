@@ -67,6 +67,10 @@ const SECCIONES = {
     titulo: 'Aviso de privacidad | Sud Solutions',
     descripcion: 'Aviso de privacidad de Sud Solutions.',
   },
+  '/eliminacion-de-datos': {
+    titulo: 'Eliminación de datos | Sud Solutions',
+    descripcion: 'Cómo desconectar sus cuentas de Facebook, Instagram y WhatsApp de Ananta ERP y pedir que se borren sus datos.',
+  },
   '/terminos': {
     titulo: 'Términos y condiciones | Sud Solutions',
     descripcion: 'Términos y condiciones de Sud Solutions.',

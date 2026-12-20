@@ -92,6 +92,26 @@ const DataDeletion = () => {
         </Parrafo>
       </Seccion>
 
+      <Seccion titulo="Cómo borrar sus datos de Ananta ERP (Facebook, Instagram y WhatsApp)">
+        <Lista ordenada>
+          <li>
+            Para dejar de compartir datos, desconecte sus cuentas en Ananta:{" "}
+            <strong>CRM → Configuración del CRM → Conexiones de Meta → Desconectar</strong>. También puede quitar
+            la app <strong>«Ananta ERP»</strong> desde la configuración de su cuenta de Facebook, en{" "}
+            <strong>«Integraciones comerciales»</strong>.
+          </li>
+          <li>
+            Para pedir que se borren los datos ya guardados, escriba a{" "}
+            <a href={`mailto:${CORREO_SOLICITUDES}?subject=Eliminaci%C3%B3n%20de%20datos`} className="text-[#9BBF5F] underline">
+              {CORREO_SOLICITUDES}
+            </a>{" "}
+            con el asunto <strong>«Eliminación de datos»</strong>, el nombre de su empresa y la página, cuenta de
+            Instagram o número de WhatsApp conectado.
+          </li>
+          <li>Le confirmamos por correo cuando los datos queden borrados, en un máximo de 30 días.</li>
+        </Lista>
+      </Seccion>
+
       <Seccion titulo="Opción 1: desconectar Ananta ERP de sus cuentas">
         <Parrafo>
           Puede quitarle a Ananta ERP el acceso a sus cuentas en cualquier momento, desde Facebook o

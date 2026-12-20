@@ -28,7 +28,7 @@ const PrivacyPolicy = () => {
             </span>
           </h1>
           <p className="text-xl md:text-2xl text-gray-300">
-            Comprometidos con la protección de tus datos
+            Comprometidos con la protección de sus datos
           </p>
         </motion.div>
       </section>
@@ -231,7 +231,7 @@ const PrivacyPolicy = () => {
         >
           <h2 className="text-3xl font-bold mb-8 text-center">
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#9BBF5F] to-[#4A6D1A]">
-              Tus Derechos ARCO
+              Sus Derechos ARCO
             </span>
           </h2>
           
@@ -317,6 +317,50 @@ const PrivacyPolicy = () => {
             </div>
           </motion.div>
         </div>
+      </section>
+
+      {/* Datos de Meta (Facebook, Instagram y WhatsApp) en Ananta ERP: requisito de la revisión de la app «Ananta ERP» en Meta. */}
+      <section className="container mx-auto px-6 py-16">
+        <motion.div
+          className="max-w-4xl mx-auto"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeUp}
+        >
+          <h2 className="text-3xl font-bold mb-8 text-center">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#9BBF5F] to-[#4A6D1A]">
+              Datos de Facebook, Instagram y WhatsApp en Ananta ERP
+            </span>
+          </h2>
+          <p className="text-gray-300 mb-4 leading-relaxed text-lg text-justify">
+            Cuando una empresa conecta su página de Facebook, su cuenta profesional de Instagram, su cuenta
+            publicitaria o su número de WhatsApp Business a Ananta ERP, Ananta recibe y guarda, solo para esa empresa:
+          </p>
+          <ul className="list-disc pl-6 text-gray-300 mb-6 text-lg">
+            <li className="mb-2">Los mensajes que sus clientes le envían por Messenger, Instagram Direct y WhatsApp, con el nombre público y el identificador de quien escribe, y las respuestas que la empresa envía desde Ananta.</li>
+            <li className="mb-2">Las respuestas de los formularios de sus anuncios (clientes potenciales), para registrarlos como prospectos en su CRM.</li>
+            <li className="mb-2">El nombre, la foto y el identificador de sus páginas y cuentas conectadas.</li>
+            <li className="mb-2">Las publicaciones que la empresa crea en Ananta para publicar en Facebook e Instagram.</li>
+            <li>Los resultados de sus campañas (gasto, impresiones, clics y clientes potenciales) y los anuncios que crea desde Ananta.</li>
+          </ul>
+          <p className="text-gray-300 mb-4 leading-relaxed text-lg text-justify">
+            Estos datos se usan únicamente para que la empresa atienda a sus clientes, dé seguimiento a sus ventas
+            y administre sus redes desde Ananta. No se venden ni se comparten con otras empresas. Para operar,
+            Ananta usa proveedores de servidores, automatización e inteligencia artificial que procesan los datos
+            solo para prestar el servicio.
+          </p>
+          <p className="text-gray-300 leading-relaxed text-lg text-justify">
+            La empresa puede desconectar sus cuentas en cualquier momento desde CRM → Configuración del CRM. Para
+            pedir que se borren estos datos, escriba a{" "}
+            <a href="mailto:ventas@sudsolutions.mx?subject=Eliminaci%C3%B3n%20de%20datos" className="text-[#9BBF5F] underline">
+              ventas@sudsolutions.mx
+            </a>{" "}
+            con el nombre de su empresa y la página o cuenta conectada; se borran en un máximo de 30 días. Más
+            detalles en{" "}
+            <a href="/eliminacion-de-datos" className="text-[#9BBF5F] underline">Eliminación de datos</a>.
+          </p>
+        </motion.div>
       </section>
 
     </div>
