@@ -30,6 +30,7 @@ const PrivacyPolicy = () => {
           <p className="text-xl md:text-2xl text-gray-300">
             Comprometidos con la protección de sus datos
           </p>
+          <p className="text-sm text-gray-400 mt-4">Última actualización: 19 de diciembre de 2026</p>
         </motion.div>
       </section>
 
@@ -43,9 +44,9 @@ const PrivacyPolicy = () => {
           variants={fadeUp}
         >
           <p className="text-gray-300 mb-8 leading-relaxed text-lg text-justify">
-            Sud Solutions S.A.S. pone a su disposición el presente AVISO DE PRIVACIDAD de conformidad 
-            con lo previsto en la "Ley de Protección de Datos Personales", así como en el reglamento 
-            correspondiente, los cuales son vigentes y aplicables en el territorio colombiano.
+            Sud Solutions S.A. de C.V. pone a su disposición el presente AVISO DE PRIVACIDAD de conformidad 
+            con lo previsto en la Ley Federal de Protección de Datos Personales en Posesión de los Particulares 
+            (LFPDPPP) y demás disposiciones aplicables, vigentes en los Estados Unidos Mexicanos.
           </p>
           <p className="text-gray-300 leading-relaxed text-lg text-justify">
             Este aviso describe los datos personales que recopilamos, cómo los usamos y compartimos, 
@@ -74,7 +75,7 @@ const PrivacyPolicy = () => {
               </span>
             </h2>
             <p className="text-gray-300 mb-6 leading-relaxed text-lg text-justify">
-              Sud Solutions S.A.S. (en lo sucesivo Sud Solutions), es el único responsable del tratamiento 
+              Sud Solutions S.A. de C.V. (en lo sucesivo Sud Solutions), es el único responsable del tratamiento 
               de los datos personales que los usuarios y suscriptores proporcionan al registrarse y 
               suscribirse en alguna de las membresías que ofrecemos, así como de los datos que proporcione 
               para el acceso a los cursos o talleres de su elección y de los datos recopilados a través de 
@@ -239,7 +240,7 @@ const PrivacyPolicy = () => {
             <h3 className="text-xl font-semibold mb-4 text-[#9BBF5F]">Limitación de uso de datos</h3>
             <p className="text-gray-300 mb-6 leading-relaxed text-lg text-justify">
               Usted en cualquier momento podrá limitar el uso o divulgación de sus datos personales 
-              enviando un correo electrónico a <span className="text-[#9BBF5F]">contacto@sudsolutions.co</span> indicándonos 
+              enviando un correo electrónico a <span className="text-[#9BBF5F]">contacto@sudsolutions.mx</span> indicándonos 
               en el cuerpo del correo su nombre completo y qué dato desea que no sea divulgado.
             </p>
           </div>
@@ -254,7 +255,7 @@ const PrivacyPolicy = () => {
             </p>
             <p className="text-gray-300 mb-4 leading-relaxed text-lg text-justify">
               Para ejercer los Derechos ARCO, usted deberá enviarnos solicitud al correo electrónico 
-              <span className="text-[#9BBF5F]"> contacto@sudsolutions.co</span> identificándose con la siguiente información:
+              <span className="text-[#9BBF5F]"> contacto@sudsolutions.mx</span> identificándose con la siguiente información:
             </p>
             <ul className="list-disc pl-6 text-gray-300 text-lg">
               <li className="mb-2">Correo electrónico registrado en la plataforma</li>
@@ -294,7 +295,7 @@ const PrivacyPolicy = () => {
               <p className="text-gray-300 leading-relaxed text-lg text-justify">
                 Sud Solutions puede divulgar su información a las autoridades competentes en términos 
                 de la legislación aplicable; cualquier transferencia de sus datos personales sin 
-                consentimiento se realizará de acuerdo al Artículo 37 de la LFPDPPP.
+                consentimiento se realizará de acuerdo con el Artículo 36 de la LFPDPPP.
               </p>
             </div>
             
