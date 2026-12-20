@@ -16,7 +16,7 @@ const SECCIONES = {
   '/funcionalidades': {
     titulo: 'Funcionalidades de Ananta ERP | Sud Solutions',
     descripcion:
-      'Conoce los módulos de Ananta ERP: facturación, inventario, compras, bancos, CRM, recursos humanos, mantenimiento, combustible, viajes y más, en un solo sistema.',
+      'Conoce los módulos de Ananta ERP: facturación, contabilidad, inventario, compras, bancos, CRM, recursos humanos, mantenimiento, combustible, viajes y más, en un solo sistema.',
   },
   '/ananta': {
     titulo: 'Ananta ERP: todo tu negocio en un solo sistema | Sud Solutions',

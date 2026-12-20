@@ -102,6 +102,23 @@ const ModulesDetailView = () => {
       ]
     },
     {
+      name: "Contabilidad",
+      description: "Ananta contabiliza sola y el contador revisa y aprueba. Contabilidad para México y Guatemala, conectada con facturación, bancos y pagos.",
+      features: [
+        "Pólizas automáticas que el contador revisa y aprueba",
+        "Catálogo de cuentas listo o personalizado, con agrupador SAT",
+        "Facturas recibidas listas para contabilizar, sin capturar dos veces",
+        "Conciliación bancaria al subir el estado de cuenta: Ananta liga pagos y cobranza",
+        "Activos fijos con depreciación automática",
+        "La IA sugiere la cuenta de cada documento y queda registro de quién la cambia",
+        "Contadores externos con su propio usuario, solo para las razones sociales que se elijan",
+        "Informes, libros e impuestos de varias razones sociales y países"
+      ],
+      screenshots: [
+        "/img/modulos/contabilidad.webp",
+      ]
+    },
+    {
       name: "Carta porte",
       description: "Generación automática de cartas porte con todos los complementos fiscales requeridos para transporte.",
       features: [
@@ -570,6 +587,7 @@ function getModuleIcon(moduleName) {
     "Facturación": "📑",
     "Notas de crédito": "💳",
     "Bancos": "🏦",
+    "Contabilidad": "📒",
     "Carta porte": "🚛",
     "Inventario": "📦",
     "Activos con QR": "📱",

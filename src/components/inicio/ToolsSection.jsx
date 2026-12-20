@@ -82,7 +82,7 @@ const ToolsSection = () => {
             >
               Ananta es un software ERP y plataforma madre que centraliza todas
               las operaciones de tu empresa en un solo lugar. Ofrece herramientas
-              flexibles y personalizables para gestionar combustible,
+              flexibles y personalizables para gestionar contabilidad, combustible,
               mantenimiento, inventarios, ventas y más, brindando control total
               y eficiencia para que tu negocio crezca.
             </m.p>

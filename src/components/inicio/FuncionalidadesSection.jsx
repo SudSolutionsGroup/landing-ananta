@@ -40,6 +40,7 @@ const FuncionalidadesSection = () => {
     { name: "Facturación", description: "Convierte cotizaciones en facturas ilimitadas junto con sus complementos.", icon: "📑" },
     { name: "Notas de crédito", description: "Crea y administra tus notas de crédito.", icon: "💳" },
     { name: "Bancos", description: "Administra movimientos automáticamente o regístralos manualmente.", icon: "🏦" },
+    { name: "Contabilidad", description: "Ananta contabiliza sola y el contador revisa y aprueba. Para México y Guatemala.", icon: "📒" },
     { name: "Carta porte", description: "Emite cartas porte ilimitadas para respaldar tus viajes de traslado.", icon: "🚛" },
     { name: "Inventario", description: "Controla existencias con alertas por stock mínimo.", icon: "📦" },
     { name: "Activos con QR", description: "Controla la información de tus activos con un escaneo.", icon: "📱" },
