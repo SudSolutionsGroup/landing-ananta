@@ -1,6 +1,6 @@
 import React from 'react';
-import { FaFacebook, FaLinkedin, FaInstagram, FaTwitter, FaMapMarkerAlt, FaWhatsapp, FaEnvelope, FaYoutube } from 'react-icons/fa';
-import { urlWhatsapp, WHATSAPP_TEXTO } from '../config/contacto';
+import { FaFacebook, FaLinkedin, FaInstagram, FaTwitter, FaMapMarkerAlt, FaWhatsapp, FaEnvelope, FaYoutube, FaPhoneAlt } from 'react-icons/fa';
+import { urlWhatsapp, WHATSAPP_TEXTO, TELEFONO_MONITOREO, TELEFONO_MONITOREO_TEXTO } from '../config/contacto';
 import { registrarContactoWhatsapp } from '../utils/medicion';
 import { Link } from 'react-router-dom';
 
@@ -74,7 +74,13 @@ const Footer = () => {
                   onClick={() => registrarContactoWhatsapp('pie_pagina')}
                   className="hover:text-[#9BBF5F] transition-colors"
                 >
-                  WhatsApp: {WHATSAPP_TEXTO}
+                  WhatsApp ventas: {WHATSAPP_TEXTO}
+                </a>
+              </li>
+              <li className="flex items-center text-gray-300">
+                <FaPhoneAlt className="mr-3 text-[#9BBF5F]" />
+                <a href={`tel:${TELEFONO_MONITOREO}`} className="hover:text-[#9BBF5F] transition-colors">
+                  Conmutador Monitoreo: {TELEFONO_MONITOREO_TEXTO}
                 </a>
               </li>
               <li className="flex items-center text-gray-300">
